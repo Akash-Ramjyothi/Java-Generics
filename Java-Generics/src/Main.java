@@ -1,34 +1,59 @@
+import java.util.Arrays;
+
 public class Main {
     public static void main(String[] args) {
-        var nationalUSParks = new Park[]{
-                new Park("Yellowstone", "44.4882, -110.5916"),
-                new Park("Grand Canyon", "36.1085, -112.0965"),
-                new Park("Yosemite", "37.8855, -119.5360")
+        Integer five = 5;
+        Integer[] others = {0, 5, 10, -50, 50};
+
+        for (Integer i : others) {
+            int val = five.compareTo(i);
+            System.out.printf("%d %s %d: compareTo=%d%n", five, (val == 0 ? "==" : (val < 0) ? "<" : ">"), i, val);
+        }
+
+        String banana = "banana";
+        String[] fruit = {"apple", "banana", "pear", "BANANA"};
+
+        for (String s : fruit) {
+            int val = banana.compareTo(s);
+            System.out.printf("%s %s %s: compareTo=%d%n", banana, (val == 0 ? "==" : (val < 0) ? "<" : ">"), s, val);
+        }
+
+        Arrays.sort(fruit);
+        System.out.println(Arrays.toString(fruit));
+
+        System.out.println("A:" + (int) 'A' + " " + "a:" + (int) 'a');
+        System.out.println("B:" + (int) 'B' + " " + "b:" + (int) 'b');
+        System.out.println("P:" + (int) 'P' + " " + "p:" + (int) 'p');
+
+        Student tim = new Student("Tim");
+        Student[] students = {
+                new Student("Zach"),
+                new Student("Tim"),
+                new Student("Ann")
         };
 
-        Layer<Park> parkLayer = new Layer<>(nationalUSParks);
-        parkLayer.renderLayer();
+        Arrays.sort(students);
+        System.out.println(Arrays.toString(students));
+        System.out.println("result = " + tim.compareTo("Mary"));
+    }
+}
 
-        var majorUSRivers = new River[]{
-                new River("Mississippi",
-                        "47.2160, -95.2348",
-                        "29.1566, -89.2495",
-                        "35.1556, -90.0659"),
-                new River("Missouri",
-                        "45.9239, -111.4983",
-                        "38.8146, -90.1218")
-        };
 
-        Layer<River> riverLayer = new Layer<>(majorUSRivers);
+class Student implements Comparable {
+    private String name;
 
-        riverLayer.addElements(
-                new River("Colorado",
-                        "40.4708, -105.8286",
-                        "31.7811, -114.7724"),
-                new River("Delaware",
-                        "42.2026, -75.00836",
-                        "39.4955, -75.5592"));
+    public Student(String name) {
+        this.name = name;
+    }
 
-        riverLayer.renderLayer();
+    @Override
+    public String toString() {
+        return name;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+        Student other = (Student) o;
+        return name.compareTo(other.name);
     }
 }
